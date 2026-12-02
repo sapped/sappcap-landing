@@ -1,3 +1,4 @@
+import { PUBLIC_APPLICATION_URL } from "@/lib/public-application";
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/navbar";
 import { FadeIn } from "@/components/fade-in";
@@ -64,12 +65,12 @@ export function ClassicHome() {
                 A boutique advisory. Special situations, M&amp;A, and institutional underwriting.
               </p>
               <a
-                href="https://cal.com/sappcapital/client-intro"
+                href={PUBLIC_APPLICATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center h-12 px-8 font-medium bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors shadow-lg"
               >
-                Talk through a deal
+                Apply to work with SCA
               </a>
             </div>
           </div>
@@ -270,12 +271,12 @@ export function ClassicHome() {
             <FadeIn delay={400}>
               <div className="flex justify-center mt-10">
                 <a
-                  href="https://cal.com/sappcapital/client-intro"
+                  href={PUBLIC_APPLICATION_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center h-12 px-8 font-medium bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors shadow-lg"
                 >
-                  Talk through a deal
+                  Apply to work with SCA
                 </a>
               </div>
             </FadeIn>
@@ -327,12 +328,12 @@ export function ClassicHome() {
             </p>
             <div className="flex justify-center">
               <a
-                href="https://cal.com/sappcapital/client-intro"
+                href={PUBLIC_APPLICATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center bg-blue-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-700 transition duration-300 shadow-lg text-lg"
               >
-                Talk through a deal
+                Apply to work with SCA
               </a>
             </div>
           </div>
