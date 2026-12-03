@@ -1,11 +1,22 @@
-// app/book/page.tsx
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+
+export const dynamic = "force-dynamic";
 
 export default function BookPage() {
-  // This function will run on the server when this page is requested
-  redirect("https://cal.com/sappcapital");
+  let destination: URL;
+  try {
+    destination = new URL(process.env.CAL_CONSULTATION_URL ?? "");
+  } catch {
+    notFound();
+  }
 
-  // The below code won't run because redirect throws an error
-  // but TypeScript expects a return value for the component
-  return null;
+  // Accept only a direct Cal.com event link, never its public profile.
+  if (
+    destination.origin !== "https://cal.com" ||
+    destination.username ||
+    destination.password ||
+    !/^\/(?:sappcapital\/[^/]+|d\/[^/]+\/[^/]+)\/?$/.test(destination.pathname)
+  ) notFound();
+
+  redirect(destination.href);
 }

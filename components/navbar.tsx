@@ -1,3 +1,4 @@
+import { PUBLIC_APPLICATION_URL } from "@/lib/public-application";
 import { MobileNav } from "@/components/mobile-nav";
 import Link from "next/link";
 import Image from "next/image";
@@ -43,12 +44,12 @@ export function Navbar({ homeHref = "/", funnel = false, applicationFunnel = fal
             </ul>
           </nav>
           <a
-            href={applicationFunnel ? applicationCtaHref : funnel ? "#talk" : "https://cal.com/sappcapital/client-intro"}
+            href={applicationFunnel ? applicationCtaHref : funnel ? "#talk" : PUBLIC_APPLICATION_URL}
             target={applicationFunnel || funnel ? undefined : "_blank"}
             rel="noopener noreferrer"
             className="hidden md:inline-flex items-center justify-center h-9 px-4 text-sm font-medium bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors"
           >
-            {applicationFunnel ? "Apply to work with SCA" : "Talk through a deal"}
+            {applicationFunnel ? "Apply to work with SCA" : "Apply to work with SCA"}
           </a>
           <MobileNav funnel={funnel} applicationFunnel={applicationFunnel} applicationCtaHref={applicationCtaHref} />
         </div>

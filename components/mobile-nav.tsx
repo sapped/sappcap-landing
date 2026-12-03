@@ -1,5 +1,6 @@
 "use client";
 
+import { PUBLIC_APPLICATION_URL } from "@/lib/public-application";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 
@@ -52,13 +53,13 @@ export function MobileNav({ funnel = false, applicationFunnel = false, applicati
                 </li>
                 <li>
                   <a
-                    href={applicationFunnel ? applicationCtaHref : funnel ? "#talk" : "https://cal.com/sappcapital/client-intro"}
+                    href={applicationFunnel ? applicationCtaHref : funnel ? "#talk" : PUBLIC_APPLICATION_URL}
                     target={applicationFunnel || funnel ? undefined : "_blank"}
                     rel="noopener noreferrer"
                     onClick={handleClose}
                     className="block text-blue-600 dark:text-blue-400 font-medium hover:text-blue-700 dark:hover:text-blue-300"
                   >
-                    {applicationFunnel ? "Apply to work with SCA" : "Talk through a deal"}
+                    {applicationFunnel ? "Apply to work with SCA" : "Apply to work with SCA"}
                   </a>
                 </li>
               </ul>
